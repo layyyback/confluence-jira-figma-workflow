@@ -68,18 +68,17 @@ Or just say: "help me write a PRD from this Figma design"
 When browsing Confluence or Figma, each folder shows a tree preview of its contents:
 
 ```
-A) 📂 Aster L1（2025/11重启）
-   ├ Aster Chain Staking
-   ├ Testing Faucet
-   ├ Hidden Order ZK Verification
-   ├ RPC
-   └ ...7 child pages total
-B) 📂 L1 V3
-   ├ spot_api
-   ├ perps_fapi
-   ├ perps_bapi
-   └ spot_bapi
-C) 📄 L1 User Module (no children)
+A) 📂 User Profile v2
+   ├ Settings Page
+   ├ Avatar Upload
+   ├ Privacy Controls
+   ├ Account Linking
+   └ ...5 child pages total
+B) 📂 Search Improvements
+   ├ Autocomplete
+   ├ Filters
+   └ Ranking Algorithm
+C) 📄 Notification System (no children)
 ```
 
 ## Where to Get Tokens

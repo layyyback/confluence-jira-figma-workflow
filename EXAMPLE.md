@@ -13,7 +13,7 @@ This example shows the complete flow of turning a Figma design into a Confluence
 
 🔌 Environment Status:
   Jira/Confluence: ✅ Connected (mcp-atlassian)
-  Figma: ✅ Connected (rusty@company.com)
+  Figma: ✅ Connected (alice@acme.com)
 ```
 
 If a connection is missing, the skill guides you step by step:
@@ -35,7 +35,7 @@ If a connection is missing, the skill guides you step by step:
 
 > User: figd_abc123...
 
-Figma ✅ Verified (Rusty Rusty)
+Figma ✅ Verified (Alice Zhang)
 ```
 
 ---
@@ -50,7 +50,7 @@ Figma ✅ Verified (Rusty Rusty)
   C) Skip Figma
 
 > User chose: A) Paste URL
-> User entered: https://www.figma.com/design/YNx2T8R.../Web?node-id=20964-8669
+> User entered: https://www.figma.com/design/Abc123.../App?node-id=1024-5678
 ```
 
 The skill reads the Figma node tree and shows what it found:
@@ -58,19 +58,19 @@ The skill reads the Figma node tree and shows what it found:
 ```
 📐 Found these design elements in the node:
 
-  1. top nav — Navigation bar with connect button
-  2. Frame 2121317318 — Wallet dropdown (Privacy mode OFF)
-     ├ Wallet address (0x71...2927) + copy button
-     ├ Balance info
-     ├ Privacy mode (ninja icon + switch OFF)
-     ├ View on explorer
-     └ Disconnect
-  3. Frame 2121317319 — Wallet dropdown (Privacy mode ON)
-     ├ Wallet address + copy button
-     ├ Balance info
-     ├ Privacy mode (ninja icon + switch ON)
-     ├ View on explorer
-     └ Disconnect
+  1. Header — Top navigation bar with search and profile
+  2. Settings Panel — User preferences (Dark mode toggle)
+     ├ Theme selector
+     ├ Notification settings
+     ├ Language picker
+     ├ Save button
+     └ Cancel button
+  3. Settings Panel — User preferences (Light mode toggle)
+     ├ Theme selector
+     ├ Notification settings
+     ├ Language picker
+     ├ Save button
+     └ Cancel button
 
   A) Include all — write all frames into PRD
   B) Let me choose — specify which frames to include
@@ -78,17 +78,17 @@ The skill reads the Figma node tree and shows what it found:
   D) ⬆️ Go back
 
 > User chose: C) Add context
-> User entered: "The ninja icon (hood-cloak) and switch toggle are the new
-  additions. The middle splash screen guides users to turn OFF privacy mode."
+> User entered: "We're adding a dark mode toggle to the settings panel.
+  The toggle should persist across sessions and sync with system preferences."
 ```
 
 The skill exports screenshots:
 
 ```
 📸 Exporting 3 frames as PNG (2x scale)...
-  ✅ 01-wallet-dropdown.png (149KB)
-  ✅ 02-privacy-off.png (25KB)
-  ✅ 03-privacy-on.png (6KB)
+  ✅ 01-header.png (85KB)
+  ✅ 02-settings-dark.png (42KB)
+  ✅ 03-settings-light.png (38KB)
 ```
 
 ---
@@ -98,83 +98,70 @@ The skill exports screenshots:
 ```
 Please select Confluence Space:
 
-  A) CF — Cloud Futures
-  B) ApolloX — ApolloX
+  A) ENG — Engineering
+  B) PROD — Product
   C) ⬆️ Go back
 
-> User chose: A) CF
+> User chose: B) PROD
 ```
 
 Browse directory tree:
 
 ```
-📁 Location: CF (root)
+📁 Location: PROD (root)
 
-  A) 📂 Simple Futures (ALP Model)
-     ├ Overview
-     ├ Architecture
-     └ ...12 child pages total
-  B) 📂 DEX
-     ├ Apollox 链上衍生品
-     ├ Apollox LP
-     ├ DEX SPOT
-     ├ Strategy Trading
-     └ ...30 child pages total
-  C) 📂 Astherus
-     ├ L 1 Aster
-     ├ Tokenomics
-     └ ...5 child pages total
+  A) 📂 Web App
+     ├ Homepage Redesign
+     ├ Search Improvements
+     ├ User Profile v2
+     ├ Notification System
+     └ ...15 child pages total
+  B) 📂 Mobile App
+     ├ iOS Release Notes
+     ├ Android Release Notes
+     ├ Push Notifications
+     └ ...8 child pages total
+  C) 📂 Platform
+     ├ API Reference
+     ├ Auth Service
+     └ ...6 child pages total
   D) ⬆️ Go back
-  E) ✅ Place here (CF root)
+  E) ✅ Place here (PROD root)
 
-> User chose: C) Astherus
+> User chose: A) Web App
 ```
 
 ```
-📁 Location: CF / Astherus
+📁 Location: PROD / Web App
 
-  A) 📂 L 1 Aster
-     ├ v1 L1 Explorer
-     ├ L1 支持Solana
-     ├ Aster L1（2025/11重启）
-     ├ L1 V3
-     └ ...10 child pages total
-  B) 📄 Tokenomics (no children)
-  C) ⬆️ Go back to CF root
-  D) ✅ Place here (Astherus)
+  A) 📂 Homepage Redesign
+     ├ Hero Section
+     ├ Feature Grid
+     └ ...4 child pages total
+  B) 📂 Search Improvements
+     ├ Autocomplete
+     ├ Filters
+     └ Ranking Algorithm
+  C) 📂 User Profile v2
+     ├ Settings Page
+     ├ Avatar Upload
+     ├ Privacy Controls
+     └ ...5 child pages total
+  D) 📄 Notification System (no children)
+  E) ⬆️ Go back to PROD root
+  F) ✅ Place here (Web App)
 
-> User chose: A) L 1 Aster
+> User chose: C) User Profile v2
 ```
 
 ```
-📁 Location: CF / Astherus / L 1 Aster
+📁 Location: PROD / Web App / User Profile v2
 
-  A) 📂 Aster L1（2025/11重启）
-     ├ Aster Chain Staking
-     ├ 测试网水龙头
-     ├ Hidden Order ZK验证
-     ├ RPC
-     └ ...7 child pages total
-  B) 📂 L1 V3
-     ├ spot_api
-     ├ perps_fapi
-     ├ perps_bapi
-     └ spot_bapi
-  C) 📄 L1 用户模块 (no children)
-  D) ⬆️ Go back to Astherus
-  E) ✅ Place here (L 1 Aster)
-
-> User chose: A) Aster L1（2025/11重启）
-```
-
-```
-📁 Location: CF / Astherus / L 1 Aster / Aster L1（2025/11重启）
-
-  A) 📄 Aster Chain Staking
-  B) 📄 测试网水龙头
-  C) 📄 Hidden Order ZK验证
-  D) ⬆️ Go back to L 1 Aster
-  E) ✅ Place here (Aster L1 2025/11重启)
+  A) 📄 Settings Page
+  B) 📄 Avatar Upload
+  C) 📄 Privacy Controls
+  D) ⬆️ Go back to Web App
+  E) ✅ Place here (User Profile v2)
 
 > User chose: E) ✅ Place here
 ```
@@ -184,11 +171,11 @@ Confirm page title:
 ```
 Page title:
 
-  A) 隐私模式增加忍者icon（Recommended）
+  A) Dark Mode Toggle for Settings (Recommended)
   B) Custom title (type in Other)
   C) ⬆️ Go back
 
-> User chose: A) 隐私模式增加忍者icon
+> User chose: A) Dark Mode Toggle for Settings
 ```
 
 ---
@@ -198,31 +185,32 @@ Page title:
 ```
 Select Jira project:
 
-  A) AP — ApolloX
-  B) ⬆️ Go back
+  A) WEB — Web App
+  B) MOB — Mobile App
+  C) ⬆️ Go back
 
-> User chose: A) AP
+> User chose: A) WEB
 ```
 
 ```
 Select Epic to link:
 
-  A) AP-1645 — Aster Chain L1
-     └ 32 child issues, last updated: 2026-03-27
-  B) AP-1200 — Explorer Improvements
-     └ 18 child issues, last updated: 2026-03-20
+  A) WEB-450 — User Profile Revamp
+     └ 24 child issues, last updated: 2026-03-27
+  B) WEB-380 — Settings & Preferences
+     └ 12 child issues, last updated: 2026-03-25
   C) No Epic
   D) ⬆️ Go back
 
-> User chose: A) AP-1645 — Aster Chain L1
+> User chose: B) WEB-380 — Settings & Preferences
 ```
 
 ```
 About to create Jira Issue:
-  Project: AP
+  Project: WEB
   Type: Task
-  Title: L1：隐私模式增加忍者icon及引导弹窗
-  Parent: AP-1645 — Aster Chain L1
+  Title: Add dark mode toggle to settings panel
+  Parent: WEB-380 — Settings & Preferences
 
   A) ✅ Confirm
   B) Change title (type in Other)
@@ -241,8 +229,8 @@ About to create Jira Issue:
   ✅ PRD generated (3 sections, 3 screenshots)
 
 📄 Creating Confluence page...
-  ✅ Page created: 隐私模式增加忍者icon
-     https://company.atlassian.net/wiki/spaces/CF/pages/1193082973
+  ✅ Page created: Dark Mode Toggle for Settings
+     https://acme.atlassian.net/wiki/spaces/PROD/pages/98765432
 
 📎 Uploading screenshots...
   ✅ 3 images uploaded
@@ -251,7 +239,7 @@ About to create Jira Issue:
   ✅ Page updated (version 3)
 
 🎫 Creating Jira issue...
-  ✅ AP-10139 created
+  ✅ WEB-512 created
 
 📝 Adding PRD to Jira comment...
   ✅ Comment added
@@ -264,12 +252,12 @@ About to create Jira Issue:
 ```
 ✅ All done!
 
-📄 Confluence PRD: https://company.atlassian.net/wiki/spaces/CF/pages/1193082973
-   Location: CF / Astherus / L 1 Aster / Aster L1（2025/11重启）/ 隐私模式增加忍者icon
+📄 Confluence PRD: https://acme.atlassian.net/wiki/spaces/PROD/pages/98765432
+   Location: PROD / Web App / User Profile v2 / Dark Mode Toggle for Settings
 
-🎫 Jira Issue: AP-10139 — L1：隐私模式增加忍者icon及引导弹窗
-   Parent: AP-1645 — Aster Chain L1
-   Link: https://company.atlassian.net/browse/AP-10139
+🎫 Jira Issue: WEB-512 — Add dark mode toggle to settings panel
+   Parent: WEB-380 — Settings & Preferences
+   Link: https://acme.atlassian.net/browse/WEB-512
 
 📎 3 design screenshots uploaded to Confluence
 📝 PRD added as Jira comment

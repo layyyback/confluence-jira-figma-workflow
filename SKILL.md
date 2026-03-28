@@ -50,18 +50,17 @@ allowed-tools:
 
 格式（树状，第 6 行用 `...` 省略）：
 ```
-A) 📂 Aster L1（2025/11重启）
-   ├ Aster Chain Staking
-   ├ 测试网水龙头
-   ├ Hidden Order ZK验证
-   ├ Explorer字段
-   └ ...共 7 个子页面
-B) 📂 L1 V3
-   ├ spot_api
-   ├ perps_fapi
-   ├ perps_bapi
-   └ spot_bapi
-C) 📄 L1 用户模块（无子页面）
+A) 📂 User Profile v2
+   ├ Settings Page
+   ├ Avatar Upload
+   ├ Privacy Controls
+   ├ Account Linking
+   └ ...共 5 个子页面
+B) 📂 Search Improvements
+   ├ Autocomplete
+   ├ Filters
+   └ Ranking Algorithm
+C) 📄 Notification System（无子页面）
 ```
 
 实现方式：展示父级列表时，对每个文件夹/页面并行调用 `confluence_get_page_children`（limit=5），将子项标题拼接为预览行。无子页面的标注"无子页面"。
@@ -192,7 +191,7 @@ export FIGMA_TOKEN="{TOKEN}"
 ```
 🔌 环境状态：
   Jira/Confluence: ✅ 已连接 (MCP 工具可用 / REST API fallback)
-  Figma: ✅ 已连接 (rusty@apollox.com)
+  Figma: ✅ 已连接 ({user_handle})
 ```
 
 ---
@@ -274,22 +273,22 @@ curl -s -H "X-Figma-Token: $FIGMA_TOKEN" \
 展示时附带子节点预览：
 
 ```
-📐 Page: ✅ Explorer
+📐 Page: Dashboard
 
 Sections:
-A) 📂 L1 user privacy mode-260306
-   ├ address information
-   ├ Deposit
-   ├ 验证自己的交易
-   ├ Social Share
-   └ ...共 18 个子节点
-B) 📂 Explorer页面更新-260309
-   ├ address information
-   ├ address information-783
-   ├ address information-784
-   ├ light
-   └ ...共 12 个子节点
-C) 📂 260326更新 privacy mode入口更新
+A) 📂 Dark Mode Update - 0315
+   ├ Settings Panel
+   ├ Theme Preview
+   ├ Toggle Animation
+   ├ Color Palette
+   └ ...共 8 个子节点
+B) 📂 Responsive Redesign - 0310
+   ├ Mobile Layout
+   ├ Tablet Layout
+   ├ Desktop Layout
+   ├ Breakpoints
+   └ ...共 6 个子节点
+C) 📂 Accessibility Improvements
 D) ⬆️ 返回上一步
 E) ✅ 选择整个 Page
 ```
@@ -348,8 +347,8 @@ wait
 
 ```
 请选择 Confluence Space：
-A) CF — Cloud Futures
-B) ApolloX — ApolloX
+A) ENG — Engineering
+B) PROD — Product
 C) ⬆️ 返回上一步（回到 Figma 选择）
 ```
 
@@ -365,24 +364,23 @@ C) ⬆️ 返回上一步（回到 Figma 选择）
 展示格式：
 
 ```
-📁 当前位置：CF / Astherus / L 1 Aster
+📁 当前位置：PROD / Web App / User Profile v2
 
 子页面：
-A) 📂 Aster L1（2025/11重启）
-   ├ Aster Chain Staking
-   ├ 测试网水龙头
-   ├ Hidden Order ZK验证
-   ├ RPC
-   └ ...共 7 个子页面
-B) 📂 L1 V3
-   ├ spot_api
-   ├ perps_fapi
-   ├ perps_bapi
-   └ spot_bapi
-C) 📄 L1 用户模块（无子页面）
-D) 📄 L1 社交传播（无子页面）
+A) 📂 Settings Page
+   ├ Theme Config
+   ├ Language Options
+   ├ Notification Prefs
+   ├ Data Export
+   └ ...共 6 个子页面
+B) 📂 Avatar Upload
+   ├ Crop Tool
+   ├ Format Support
+   └ Size Limits
+C) 📄 Privacy Controls（无子页面）
+D) 📄 Account Linking（无子页面）
 E) ⬆️ 返回上级目录
-F) ✅ 就放在当前位置（L 1 Aster 下）
+F) ✅ 就放在当前位置（User Profile v2 下）
 ```
 
 如果子页面超过 4 个，分页展示（每页 4 个 + 返回 + 确认），或在 question 文本中列出全部、options 只放关键选择。
@@ -408,8 +406,8 @@ C) ⬆️ 返回上一步
 
 ```
 请选择 Jira 项目：
-A) AP — ApolloX
-B) ...
+A) WEB — Web App
+B) MOB — Mobile App
 C) ⬆️ 返回上一步
 ```
 
@@ -425,10 +423,10 @@ C) ⬆️ 返回上一步
 
 ```
 请选择要挂载的长篇故事：
-A) AP-1645 — Aster Chain L1
-   └ 32 个子任务，最近更新：2026-03-27
-B) AP-xxxx — xxx
-   └ 15 个子任务，最近更新：2026-03-25
+A) WEB-450 — User Profile Revamp
+   └ 24 个子任务，最近更新：2026-03-27
+B) WEB-380 — Settings & Preferences
+   └ 12 个子任务，最近更新：2026-03-25
 C) 不挂载长篇故事
 D) ⬆️ 返回上一步
 ```
