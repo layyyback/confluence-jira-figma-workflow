@@ -81,6 +81,58 @@ B) 📂 Search Improvements
 C) 📄 Notification System (no children)
 ```
 
+## Use Cases
+
+### 1. New Feature PRD from Design
+
+> Designer just finished the new checkout flow in Figma. You paste the link, the skill reads the frames, generates a PRD with annotated screenshots, drops it into Confluence under "Web App / Checkout", and creates a Jira task under the "Checkout Revamp" epic.
+
+**Before:** PM manually screenshots Figma → pastes into Confluence → writes descriptions → creates Jira → copies the link back. ~30 min.
+
+**After:** One command, answer a few prompts. ~3 min.
+
+---
+
+### 2. Break a PRD into Jira Tickets
+
+> You have an existing Confluence PRD with 5 sections. You ask the skill to pull out section 3 ("Email verification for new signups") as a standalone Jira task under the right epic — with a backlink in the Confluence doc.
+
+**Trigger:** "Take the third section of this Confluence page and create a Jira for it"
+
+---
+
+### 3. Sprint Planning: Batch Design → Ticket
+
+> Before sprint planning, 4 designers drop their Figma links in Slack. You run the skill once per link — each one gets its own Confluence PRD page and Jira task, all under the same epic. Ready for grooming.
+
+---
+
+### 4. Design Change Log
+
+> A designer updated 3 frames in an existing Figma file. You point the skill at the updated node. It re-exports the screenshots, creates a new Confluence page titled "Settings v2 — Dark Mode Update", and links a Jira task. The old PRD stays untouched as a historical record.
+
+---
+
+### 5. Cross-team Handoff
+
+> Backend team needs to understand a new UI feature. You run the skill: it reads the Figma, writes a PRD with interaction details extracted from the node tree (button labels, states, error messages), and puts it in the shared "API Contracts" Confluence space with a Jira task assigned to the backend lead.
+
+---
+
+### 6. Quick Confluence Page from Scratch
+
+> No Figma involved — you just need to document a decision. Skip the Figma step, write the content interactively, pick the Confluence directory, optionally create a Jira. The skill handles the directory browsing and page creation.
+
+**Trigger:** "Create a Confluence page about our new rate limiting policy"
+
+---
+
+### 7. Stakeholder Review Prep
+
+> PM needs to prepare a feature review for leadership. The skill reads the Figma designs, generates a clean PRD with screenshots and product descriptions, and places it in the "Quarterly Reviews" Confluence space. No Jira needed — just a well-structured document with embedded visuals.
+
+---
+
 ## Where to Get Tokens
 
 | Service | Where to get it |
@@ -138,6 +190,29 @@ cp SKILL.md ~/.claude/skills/confluence-jira-figma-workflow/
 - **自动检测 MCP** — 已连接的跳过，缺失的引导安装（附带清晰的 token 获取步骤）
 - **REST API 兜底** — MCP 工具未注册时自动切换到 curl 调用
 - **截图自动嵌入** — 导出 Figma Frame 为 PNG 并嵌入 Confluence
+
+### 使用场景
+
+#### 1. 从设计稿生成 PRD
+设计师刚画完新功能，你贴个 Figma 链接，skill 自动读取 frame、生成带截图的 PRD、放到 Confluence 对应目录、创建 Jira 挂到 Epic 下。以前要 30 分钟，现在 3 分钟。
+
+#### 2. 从 PRD 中拆 Jira
+已有的 Confluence PRD 里有 5 个模块，你让 skill 把第 3 个模块单独拆成一个 Jira task，挂到对应 Epic，并在 Confluence 原文下方加上 Jira 链接。
+
+#### 3. Sprint Planning 批量处理
+Sprint 开始前，4 个设计师各给了一个 Figma 链接。每个跑一次 skill，各自生成 Confluence PRD + Jira task，全挂在同一个 Epic 下，直接进 grooming。
+
+#### 4. 设计变更记录
+设计师更新了 3 个 frame，你指向新的节点，skill 重新导出截图、创建新的 Confluence 页面（"设置页 v2 — 暗色模式更新"），旧 PRD 保留作为历史记录。
+
+#### 5. 跨团队交接
+后端需要理解新 UI 功能，skill 从 Figma 节点树中提取交互细节（按钮文案、状态、错误提示），写成 PRD 放到共享的 Confluence 空间，附带 Jira 分配给后端负责人。
+
+#### 6. 纯 Confluence 文档
+不涉及 Figma，只是想快速写个文档。跳过 Figma 步骤，交互式选择目录、写内容、可选创建 Jira。
+
+#### 7. 汇报准备
+给领导准备功能 review，skill 读取设计稿，生成带截图和产品说明的文档，放到"季度 Review"目录下。不需要 Jira，只要一份结构清晰的文档。
 
 ### Token 获取地址
 
